@@ -1,19 +1,132 @@
+/* As fontes e as variáveis de cor (--laranja-telha, --verde-natureza, etc.)
+   já vêm do home.css, carregado antes deste arquivo. */
+
+body {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--texto-escuro);
+}
+
 .login {
-  min-height: 100vh;
+    min-height: 100vh;
+    background-color: var(--bege-fundo);
 }
 
 .bg-image {
-  background-image: url('https://br.pinterest.com/pin/868068896940581264/');
-  background-size: cover;
-  background-position: center;
+    background-image: linear-gradient(rgba(74, 89, 66, 0.55), rgba(74, 89, 66, 0.55)),
+                       url('images/kemily.jpg');
+    background-size: cover;
+    background-position: center;
 }
+
+
+/* ================================
+   MARCA
+================================ */
+
+.marca {
+    text-decoration: none;
+}
+
+.marca-nome {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    font-size: 1.35rem;
+    color: var(--verde-natureza);
+}
+
+.marca-tag {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--verde-natureza);
+    opacity: 0.85;
+    margin-left: 4px;
+}
+
+.marca:hover .marca-nome,
+.marca:hover .marca-tag {
+    color: var(--laranja-telha);
+}
+
+
+/* ================================
+   TÍTULO
+================================ */
 
 .login-heading {
-  font-weight: 300;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    color: var(--verde-natureza);
 }
 
+.texto-introducao {
+    color: #666666;
+    line-height: 1.6;
+}
+
+
+/* ================================
+   FORMULÁRIO
+================================ */
+
+.form-floating > .form-control,
+.form-floating > label {
+    font-family: 'Work Sans', sans-serif;
+}
+
+.form-control {
+    border: 1px solid #d8d5cc;
+    border-radius: 10px;
+}
+
+.form-control:focus {
+    border-color: var(--laranja-telha);
+    box-shadow: 0 0 0 0.2rem rgba(156, 70, 21, 0.12);
+}
+
+.form-check-label {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--texto-escuro);
+}
+
+.form-check-input:checked {
+    background-color: var(--laranja-telha);
+    border-color: var(--laranja-telha);
+}
+
+
+/* ================================
+   BOTÃO
+================================ */
+
 .btn-login {
-  font-size: 0.9rem;
-  letter-spacing: 0.05rem;
-  padding: 0.75rem 1rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: 0.03rem;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+
+    background-color: var(--laranja-telha) !important;
+    border-color: var(--laranja-telha) !important;
+}
+
+.btn-login:hover {
+    background-color: #80370f !important;
+    border-color: #80370f !important;
+}
+
+
+/* ================================
+   LINKS
+================================ */
+
+.link-login {
+    color: var(--laranja-telha);
+    text-decoration: none;
+}
+
+.link-login:hover {
+    text-decoration: underline;
 }
