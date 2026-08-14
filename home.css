@@ -1,6 +1,7 @@
 /* 1. REGISTRO LOCAL DAS FONTES (OFFLINE) */
 
-/* Fonte: Work Sans (corpo de texto) */
+/* --- Fonte: Work Sans (corpo de texto) ---
+   Fonte variável: um único arquivo cobre os pesos 100 a 900. */
 @font-face {
   font-family: 'Work Sans';
   src: url('fonts/WorkSans[wght].ttf') format('truetype-variations'),
@@ -17,7 +18,8 @@
   font-style: italic;
 }
 
-/* --- Fonte: Jost (menu, botões, elementos de UI) */
+/* --- Fonte: Jost (menu, botões, elementos de UI) ---
+   Fonte variável: um único arquivo cobre os pesos 100 a 900. */
 @font-face {
   font-family: 'Jost';
   src: url('fonts/Jost[wght].ttf') format('truetype-variations'),
@@ -42,7 +44,8 @@
   font-style: normal;
 }
 
-/* --- Fonte: Fraunces (títulos de seção e taglines em itálico)*/
+/* --- Fonte: Fraunces (títulos de seção e taglines em itálico) ---
+   Fonte variável: um único arquivo cobre pesos e tamanho óptico. */
 @font-face {
   font-family: 'Fraunces';
   src: url('fonts/Fraunces[SOFT,WONK,opsz,wght].ttf') format('truetype-variations'),
@@ -156,16 +159,16 @@ header .lead,
   background-color: var(--verde-natureza) !important;
 }
 
-/* Nome da marca: Fraunces em dois pesos, unificado com os títulos do site */
+/* Nome da marca: Marcellus, serifada quieta e elegante */
 .navbar-brand-name {
-  font-family: 'Fraunces', serif;
-  font-weight: 600;
+  font-family: 'Marcellus', serif;
+  font-weight: 400;
   font-size: 1.55rem;
 }
 
 .navbar-brand-tag {
   font-family: 'Fraunces', serif;
-  font-weight: 300;
+  font-weight: 400;
   font-style: italic;
   font-size: 1rem;
   opacity: 0.85;
@@ -353,8 +356,8 @@ header .lead,
 
 .foto-blob {
   position: absolute;
-  top: -18px;
-  left: -22px;
+  top: -14px;
+  left: -16px;
   width: 105%;
   height: 105%;
   background-color: var(--bege-suave);
@@ -367,20 +370,20 @@ header .lead,
   position: relative;
   z-index: 1;
   display: inline-block;
-  padding: 10px;
+  padding: 4px;
   background-color: var(--bege-suave);
-  border-radius: 22px;
+  border-radius: 14px;
   box-shadow: 0 8px 20px rgba(43, 43, 43, 0.12);
 }
 
 .foto-kemily {
   display: block;
   width: 100%;
-  max-width: 280px;
+  max-width: 300px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
-  border-radius: 16px;
+  border-radius: 11px;
   filter: saturate(0.92) sepia(0.08) contrast(1.03);
 }
 
