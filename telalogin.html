@@ -15,58 +15,73 @@
 
 <body>
   <div class="container-fluid ps-md-0">
-  <div class="row g-0">
-    <div class="d-none d-md-flex col-md-4 col-lg-6 bg-image"></div>
-    <div class="col-md-8 col-lg-6">
-      <div class="login d-flex align-items-center py-5">
-        <div class="container">
-          <div class="row">
-            <div class="col-md-9 col-lg-8 mx-auto">
+    <div class="row g-0">
 
-              <a href="index.html" class="marca d-block mb-4">
-                <span class="marca-nome">Kemily Oliveira</span>
-                <span class="marca-tag">| Toque &amp; Equilibrium</span>
-              </a>
+      <!-- Painel lateral: frase + elemento visual do tema -->
+      <div class="d-none d-md-flex col-md-4 col-lg-6 bg-image">
+        <div class="bg-image-conteudo">
+          <span class="bg-image-blob" aria-hidden="true"></span>
+          <p class="bg-image-frase">Cada sessão é um convite para voltar a si.</p>
+          <span class="bg-image-assinatura">Toque &amp; Equilibrium</span>
+        </div>
+      </div>
 
-              <h3 class="login-heading mb-2">Bem-vinda de volta</h3>
-              <p class="texto-introducao mb-4">Entre para gerenciar suas sessões de massoterapia.</p>
+      <div class="col-md-8 col-lg-6">
+        <div class="login d-flex align-items-center py-5">
+          <div class="container">
+            <div class="row">
+              <div class="col-md-9 col-lg-8 mx-auto">
 
-              <!-- Sign In Form -->
-              <form>
-                <div class="form-floating mb-3">
-                  <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
-                  <label for="floatingInput">Endereço de email</label>
-                </div>
-                <div class="form-floating mb-3">
-                  <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
-                  <label for="floatingPassword">Senha</label>
-                </div>
+                <a href="index.html" class="marca d-block mb-4">
+                  <span class="marca-nome">Kemily Oliveira</span>
+                  <span class="marca-tag">| Toque &amp; Equilibrium</span>
+                </a>
 
-                <div class="form-check mb-3">
-                  <input class="form-check-input" type="checkbox" value="" id="rememberPasswordCheck">
-                  <label class="form-check-label" for="rememberPasswordCheck">
-                    Lembrar senha
-                  </label>
-                </div>
+                <h3 class="login-heading mb-2">Bem-vinda de volta</h3>
+                <p class="texto-introducao mb-4">Entre para gerenciar suas sessões de massoterapia.</p>
 
-                <div class="d-grid">
-                  <button class="btn btn-lg btn-primary btn-login fw-semibold mb-2" type="submit">Entrar</button>
-                  <div class="text-center">
-                    <a class="small link-login" href="#">Esqueceu a senha?</a>
+                <!-- Sign In Form -->
+                <form action="cliente.html">
+                  <div class="form-floating mb-3">
+                    <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com">
+                    <label for="floatingInput">Endereço de email</label>
                   </div>
+                  <div class="form-floating mb-3">
+                    <input type="password" class="form-control" id="floatingPassword" placeholder="Password">
+                    <label for="floatingPassword">Senha</label>
+                  </div>
+
+                  <div class="form-check mb-3">
+                    <input class="form-check-input" type="checkbox" value="" id="rememberPasswordCheck">
+                    <label class="form-check-label" for="rememberPasswordCheck">
+                      Lembrar senha
+                    </label>
+                  </div>
+
+                  <div class="d-grid">
+                    <button class="btn btn-lg btn-primary btn-login fw-semibold mb-2" type="submit">Entrar</button>
+                    <div class="text-center">
+                      <a class="small link-login" href="#">Esqueceu a senha?</a>
+                    </div>
+                  </div>
+
+                </form>
+
+                <div class="text-center mt-4">
+                  <p class="mb-0">
+                    Ainda não tem conta?
+                    <a class="link-login fw-semibold" href="cadastro.html">Cadastre-se</a>
+                  </p>
                 </div>
 
-              </form>
-
-              <div class="text-center mt-4">
-                <p class="mb-0">
-                  Ainda não tem conta?
-                  <a href="cadastro.html" class="link-login fw-semibold">Cadastre-se</a>
-                </p>
               </div>
-
             </div>
+          </div>
+        </div>
+      </div>
 
+    </div>
+  </div>
 </body>
 
 </html>

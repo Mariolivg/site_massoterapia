@@ -22,6 +22,17 @@
 
     <div class="cadastro-container">
 
+        <!-- Painel lateral: frase + elemento visual do tema -->
+        <div class="cadastro-lateral">
+            <div class="cadastro-lateral-conteudo">
+                <span class="cadastro-blob" aria-hidden="true"></span>
+                <p class="cadastro-frase">
+                    Seu primeiro passo para uma rotina de mais cuidado, presença e equilíbrio.
+                </p>
+                <span class="cadastro-assinatura">Toque &amp; Equilibrium</span>
+            </div>
+        </div>
+
         <div class="cadastro-box">
 
             <!-- Marca -->
@@ -40,7 +51,7 @@
             </div>
 
             <!-- Formulário -->
-            <form action="telalogin.html">
+            <form id="formCadastro">
 
                 <div class="mb-3">
                     <label for="nome" class="form-label">
@@ -133,6 +144,22 @@
         </div>
 
     </div>
+        <script>
+        document.addEventListener("DOMContentLoaded", function() {
 
+            const formulario = document.getElementById("formCadastro");
+
+            formulario.addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                const nome = document.getElementById("nome").value;
+
+                localStorage.setItem("nomeCliente", nome);
+
+                window.location.href = "cliente.html";
+            });
+
+        });
+    </script>
 </body>
 </html>

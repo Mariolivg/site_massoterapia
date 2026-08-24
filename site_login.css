@@ -1,132 +1,140 @@
-/* As fontes e as variáveis de cor (--laranja-telha, --verde-natureza, etc.)
-   já vêm do home.css, carregado antes deste arquivo. */
+/* site_login.css — usa as fontes e variáveis já registradas em home.css */
 
 body {
-    font-family: 'Work Sans', sans-serif;
-    color: var(--texto-escuro);
+  background-color: #ffffff;
 }
 
-.login {
-    min-height: 100vh;
-    background-color: var(--bege-fundo);
-}
-
+/* Painel lateral com a frase e o elemento visual do tema, no lugar da foto */
 .bg-image {
-    background-image: linear-gradient(rgba(74, 89, 66, 0.55), rgba(74, 89, 66, 0.55)),
-                       url('images/kemily.jpg');
-    background-size: cover;
-    background-position: center;
+  background-color: var(--verde-natureza);
+  position: relative;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
 }
 
+.bg-image-conteudo {
+  position: relative;
+  z-index: 1;
+  padding: 3rem;
+  max-width: 420px;
+  text-align: left;
+}
 
-/* ================================
-   MARCA
-================================ */
+.bg-image-blob {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  background-color: var(--bege-suave);
+  opacity: 0.18;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  top: -100px;
+  left: -100px;
+  z-index: -1;
+}
 
+.bg-image-frase {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.35;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.bg-image-assinatura {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Coluna do formulário */
+.login {
+  min-height: 100vh;
+}
+
+/* Marca (logotipo) */
 .marca {
-    text-decoration: none;
+  display: inline-block;
+  text-decoration: none;
 }
 
 .marca-nome {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 1.35rem;
-    color: var(--verde-natureza);
+  font-family: 'Marcellus', serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--texto-escuro);
 }
 
 .marca-tag {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: 0.95rem;
-    color: var(--verde-natureza);
-    opacity: 0.85;
-    margin-left: 4px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--verde-natureza);
+  opacity: 0.85;
+  margin-left: 0.25rem;
 }
-
-.marca:hover .marca-nome,
-.marca:hover .marca-tag {
-    color: var(--laranja-telha);
-}
-
-
-/* ================================
-   TÍTULO
-================================ */
 
 .login-heading {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-    color: var(--verde-natureza);
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  color: var(--verde-natureza);
 }
 
 .texto-introducao {
-    color: #666666;
-    line-height: 1.6;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.92rem;
+  color: var(--texto-escuro);
+  opacity: 0.75;
 }
 
+/* Campos de formulário (form-floating do Bootstrap) */
+.form-floating > .form-control {
+  font-family: 'Work Sans', sans-serif;
+  border: 1px solid rgba(165, 153, 115, 0.4);
+  border-radius: 4px 10px 4px 10px;
+  font-size: 0.95rem;
+}
 
-/* ================================
-   FORMULÁRIO
-================================ */
-
-.form-floating > .form-control,
 .form-floating > label {
-    font-family: 'Work Sans', sans-serif;
-}
-
-.form-control {
-    border: 1px solid #d8d5cc;
-    border-radius: 10px;
+  font-family: 'Work Sans', sans-serif;
+  color: rgba(43, 43, 43, 0.55);
 }
 
 .form-control:focus {
-    border-color: var(--laranja-telha);
-    box-shadow: 0 0 0 0.2rem rgba(156, 70, 21, 0.12);
+  border-color: var(--laranja-telha);
+  box-shadow: 0 0 0 3px rgba(156, 70, 21, 0.12);
 }
 
 .form-check-label {
-    font-family: 'Work Sans', sans-serif;
-    color: var(--texto-escuro);
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.9rem;
+  color: var(--texto-escuro);
 }
 
 .form-check-input:checked {
-    background-color: var(--laranja-telha);
-    border-color: var(--laranja-telha);
+  background-color: var(--laranja-telha);
+  border-color: var(--laranja-telha);
 }
 
-
-/* ================================
-   BOTÃO
-================================ */
-
+/* Botão principal já herda o estilo assimétrico de .btn-primary em home.css */
 .btn-login {
-    font-family: 'Jost', sans-serif;
-    font-weight: 500;
-    font-size: 0.95rem;
-    letter-spacing: 0.03rem;
-    padding: 0.75rem 1rem;
-    border-radius: 10px;
-
-    background-color: var(--laranja-telha) !important;
-    border-color: var(--laranja-telha) !important;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
 }
 
-.btn-login:hover {
-    background-color: #80370f !important;
-    border-color: #80370f !important;
-}
-
-
-/* ================================
-   LINKS
-================================ */
-
+/* Link para recuperar senha / cadastro */
 .link-login {
-    color: var(--laranja-telha);
-    text-decoration: none;
+  color: var(--laranja-telha);
+  text-decoration: none;
 }
 
 .link-login:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }

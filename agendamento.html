@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Agendar | Toque & Equilibrium</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="agendamento.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+        <div class="container">
+
+            <a class="navbar-brand site-name" href="index.html">
+                Kemily Oliveira | Toque & Equilibrium
+            </a>
+
+            <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarCliente"
+                aria-controls="navbarCliente"
+                aria-expanded="false"
+                aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCliente">
+
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            Início
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="cliente.html">
+                            Minha área
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="agendamento.html">
+                            Agendar
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="sessoes.html">
+                            Minhas sessões
+                        </a>
+                    </li>
+
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-outline-light btn-sair" href="index.html">
+                            Sair
+                        </a>
+                    </li>
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <main>
+
+        <!-- CABEÇALHO -->
+        <section class="agendamento-header-section">
+            <div class="container">
+                <span class="kicker">NOVO AGENDAMENTO</span>
+                <h1>Escolha o cuidado ideal pra você</h1>
+                <p>
+                    Selecione o serviço, a data e o horário que combinam
+                    com o seu momento. Leva menos de um minuto.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- FORMULÁRIO DE AGENDAMENTO -->
+        <section class="agendamento-form-section">
+            <div class="container">
+
+                <div class="agendamento-grid">
+
+                    <form class="agendamento-form" id="formAgendamento">
+
+                        <!-- Etapa 1: Serviço -->
+                        <div class="form-step">
+                            <span class="step-label">01 &middot; Serviço</span>
+
+                            <div class="servico-opcoes">
+
+                                <label class="servico-opcao">
+                                    <input type="radio" name="servico" value="relaxante"
+                                           data-nome="Massagem Relaxante" data-duracao="50 min"
+                                           data-preco="R$ 120,00" checked>
+                                    <div class="servico-opcao-conteudo">
+                                        <span class="servico-opcao-numero">01</span>
+                                        <div>
+                                            <h3>Massagem Relaxante</h3>
+                                            <p>Alívio do estresse e relaxamento profundo.</p>
+                                        </div>
+                                        <span class="servico-opcao-preco">50 min &middot; R$ 120,00</span>
+                                    </div>
+                                </label>
+
+                                <label class="servico-opcao">
+                                    <input type="radio" name="servico" value="terapeutica"
+                                           data-nome="Massagem Terapêutica" data-duracao="60 min"
+                                           data-preco="R$ 150,00">
+                                    <div class="servico-opcao-conteudo">
+                                        <span class="servico-opcao-numero">02</span>
+                                        <div>
+                                            <h3>Massagem Terapêutica</h3>
+                                            <p>Alívio de dores e tensões musculares.</p>
+                                        </div>
+                                        <span class="servico-opcao-preco">60 min &middot; R$ 150,00</span>
+                                    </div>
+                                </label>
+
+                                <label class="servico-opcao">
+                                    <input type="radio" name="servico" value="drenagem"
+                                           data-nome="Drenagem Linfática" data-duracao="50 min"
+                                           data-preco="R$ 130,00">
+                                    <div class="servico-opcao-conteudo">
+                                        <span class="servico-opcao-numero">03</span>
+                                        <div>
+                                            <h3>Drenagem Linfática</h3>
+                                            <p>Reduz inchaço e retenção de líquidos.</p>
+                                        </div>
+                                        <span class="servico-opcao-preco">50 min &middot; R$ 130,00</span>
+                                    </div>
+                                </label>
+
+                            </div>
+                        </div>
+
+                        <!-- Etapa 2: Data -->
+                        <div class="form-step">
+                            <span class="step-label">02 &middot; Data</span>
+                            <input type="date" class="form-control" id="dataAgendamento" required>
+                        </div>
+
+                        <!-- Etapa 3: Horário -->
+                        <div class="form-step">
+                            <span class="step-label">03 &middot; Horário</span>
+                            <div class="horarios-grid" id="horariosGrid">
+                                <button type="button" class="horario-opcao">09:00</button>
+                                <button type="button" class="horario-opcao">10:00</button>
+                                <button type="button" class="horario-opcao">11:00</button>
+                                <button type="button" class="horario-opcao">13:00</button>
+                                <button type="button" class="horario-opcao">14:00</button>
+                                <button type="button" class="horario-opcao">15:00</button>
+                                <button type="button" class="horario-opcao">16:00</button>
+                                <button type="button" class="horario-opcao">17:00</button>
+                            </div>
+                            <input type="hidden" id="horarioSelecionado" required>
+                        </div>
+
+                        <!-- Etapa 4: Observações -->
+                        <div class="form-step">
+                            <span class="step-label">04 &middot; Observações (opcional)</span>
+                            <textarea class="form-control" rows="3"
+                                      placeholder="Alguma preferência, dor específica ou observação?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom btn-lg">
+                            Confirmar agendamento
+                        </button>
+
+                    </form>
+
+                    <!-- Resumo lateral -->
+                    <aside class="agendamento-resumo">
+                        <span class="resumo-label">RESUMO</span>
+                        <h3>Seu agendamento</h3>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-label">Serviço</span>
+                            <strong id="resumoServico">Massagem Relaxante</strong>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-label">Data</span>
+                            <strong id="resumoData">A escolher</strong>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-label">Horário</span>
+                            <strong id="resumoHorario">A escolher</strong>
+                        </div>
+
+                        <div class="resumo-item">
+                            <span class="resumo-item-label">Duração</span>
+                            <strong id="resumoDuracao">50 min</strong>
+                        </div>
+
+                        <div class="resumo-divisor"></div>
+
+                        <div class="resumo-total">
+                            <span>Total</span>
+                            <strong id="resumoPreco">R$ 120,00</strong>
+                        </div>
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+    <footer class="footer-custom">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <a href="index.html" class="footer-brand">
+                        Kemily Oliveira | Toque & Equilibrium
+                    </a>
+
+                    <p>
+                        Cuidado, equilíbrio e bem-estar.
+                    </p>
+                </div>
+
+                <div class="footer-links">
+
+                    <a href="index.html">
+                        Início
+                    </a>
+
+                    <a href="agendamento.html">
+                        Agendar
+                    </a>
+
+                    <a href="perfil.html">
+                        Meu perfil
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 Kemily Oliveira | Toque & Equilibrium.
+                    Todos os direitos reservados.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- Interação do formulário de agendamento -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var servicoInputs = document.querySelectorAll('input[name="servico"]');
+            var horarioBotoes = document.querySelectorAll('.horario-opcao');
+            var horarioHidden = document.getElementById('horarioSelecionado');
+            var dataInput = document.getElementById('dataAgendamento');
+
+            var resumoServico = document.getElementById('resumoServico');
+            var resumoDuracao = document.getElementById('resumoDuracao');
+            var resumoPreco = document.getElementById('resumoPreco');
+            var resumoData = document.getElementById('resumoData');
+            var resumoHorario = document.getElementById('resumoHorario');
+
+            var nomeCliente = localStorage.getItem("nomeCliente");
+
+            if (nomeCliente) {
+                var primeiroNome = nomeCliente.trim().split(" ")[0];
+
+                var saudacao = document.getElementById("nomeCliente");
+
+                if (saudacao) {
+                    saudacao.textContent = primeiroNome;
+                }
+            }
+
+            function atualizarServico() {
+                var selecionado = document.querySelector('input[name="servico"]:checked');
+                if (!selecionado) return;
+                resumoServico.textContent = selecionado.dataset.nome;
+                resumoDuracao.textContent = selecionado.dataset.duracao;
+                resumoPreco.textContent = selecionado.dataset.preco;
+            }
+
+            servicoInputs.forEach(function (input) {
+                input.addEventListener('change', atualizarServico);
+            });
+
+            horarioBotoes.forEach(function (botao) {
+                botao.addEventListener('click', function () {
+                    horarioBotoes.forEach(function (b) { b.classList.remove('selecionado'); });
+                    botao.classList.add('selecionado');
+                    horarioHidden.value = botao.textContent.trim();
+                    resumoHorario.textContent = botao.textContent.trim();
+                });
+            });
+
+            dataInput.addEventListener('change', function () {
+                if (!dataInput.value) {
+                    resumoData.textContent = 'A escolher';
+                    return;
+                }
+                var partes = dataInput.value.split('-');
+                resumoData.textContent = partes[2] + '/' + partes[1] + '/' + partes[0];
+            });
+
+            atualizarServico();
+        });
+    </script>
+
+</body>
+</html>

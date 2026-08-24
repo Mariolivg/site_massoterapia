@@ -1,203 +1,173 @@
-/* As fontes e as variáveis de cor (--laranja-telha, --verde-natureza, etc.)
-   já vêm do home.css, carregado antes deste arquivo. */
+/* cadastro.css — usa as fontes e variáveis já registradas em home.css */
 
 body {
-    font-family: 'Work Sans', sans-serif;
-    color: var(--texto-escuro);
+  background-color: var(--bege-fundo);
+  min-height: 100vh;
 }
-
-
-/* ================================
-   ÁREA DE CADASTRO
-================================ */
 
 .cadastro-container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background-color: var(--bege-fundo);
-
-    padding: 40px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 3rem 1.5rem;
 }
 
+/* Painel lateral com a frase e o elemento visual do tema */
+.cadastro-lateral {
+  display: none;
+  background-color: var(--verde-natureza);
+  border-radius: 4px 0 0 4px;
+  width: 380px;
+  position: relative;
+  overflow: hidden;
+}
 
-/* ================================
-   BOX DO FORMULÁRIO
-================================ */
+.cadastro-lateral-conteudo {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 3rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
 
+.cadastro-blob {
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  background-color: var(--bege-suave);
+  opacity: 0.18;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  top: -60px;
+  right: -80px;
+}
+
+.cadastro-frase {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.65rem;
+  line-height: 1.4;
+  color: #ffffff;
+  margin-bottom: 1.5rem;
+}
+
+.cadastro-assinatura {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Cartão do formulário */
 .cadastro-box {
-    width: 100%;
-    max-width: 560px;
-
-    background-color: #ffffff;
-
-    padding: 45px;
-
-    border-radius: 24px;
-
-    box-shadow: 0 10px 35px rgba(74, 89, 66, 0.12);
-
-    border: 1px solid rgba(165, 153, 115, 0.25);
+  background-color: #ffffff;
+  border: 1px solid rgba(165, 153, 115, 0.3);
+  border-radius: 4px 20px 4px 20px;
+  padding: 3rem 2.75rem;
+  width: 100%;
+  max-width: 460px;
+  box-shadow: 0 8px 30px rgba(74, 89, 66, 0.08);
 }
 
+@media (min-width: 992px) {
+  .cadastro-lateral {
+    display: flex;
+    border-radius: 4px 20px 4px 20px;
+    margin-right: -1px;
+  }
+  .cadastro-box {
+    border-radius: 0 20px 4px 0;
+  }
+}
 
-/* ================================
-   MARCA
-================================ */
-
+/* Marca (logotipo) dentro das telas de autenticação */
 .marca {
-    display: inline-block;
-
-    text-decoration: none;
-
-    margin-bottom: 25px;
+  display: inline-block;
+  text-decoration: none;
+  margin-bottom: 0.5rem;
 }
 
 .marca-nome {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: 1.35rem;
-    color: var(--verde-natureza);
+  font-family: 'Marcellus', serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  color: var(--texto-escuro);
 }
 
 .marca-tag {
-    font-family: 'Fraunces', serif;
-    font-weight: 300;
-    font-style: italic;
-    font-size: 0.95rem;
-    color: var(--verde-natureza);
-    opacity: 0.85;
-    margin-left: 4px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.95rem;
+  color: var(--verde-natureza);
+  opacity: 0.85;
+  margin-left: 0.25rem;
 }
 
-.marca:hover .marca-nome,
-.marca:hover .marca-tag {
-    color: var(--laranja-telha);
-}
-
-
-/* ================================
-   TÍTULO
-================================ */
-
-.cadastro-box h1 {
-    font-family: 'Fraunces', serif;
-    font-weight: 500;
-
-    color: var(--verde-natureza);
-
-    font-size: 2rem;
-
-    margin-bottom: 10px;
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.75rem;
+  color: var(--verde-natureza);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
 }
 
 .texto-introducao {
-    color: #666666;
-
-    line-height: 1.6;
-
-    margin-bottom: 30px;
+  font-family: 'Work Sans', sans-serif;
+  font-size: 0.92rem;
+  color: var(--texto-escuro);
+  opacity: 0.75;
+  max-width: 340px;
+  margin: 0 auto;
 }
 
-
-/* ================================
-   FORMULÁRIO
-================================ */
-
+/* Campos de formulário */
 .form-label {
-    font-family: 'Jost', sans-serif;
-    font-weight: 500;
-
-    color: var(--texto-escuro);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--verde-natureza);
+  opacity: 0.8;
+  margin-bottom: 0.4rem;
 }
 
 .form-control {
-    font-family: 'Work Sans', sans-serif;
-
-    min-height: 50px;
-
-    border: 1px solid #d8d5cc;
-
-    border-radius: 10px;
-
-    padding: 12px 15px;
+  font-family: 'Work Sans', sans-serif;
+  border: 1px solid rgba(165, 153, 115, 0.4);
+  border-radius: 4px 10px 4px 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.95rem;
 }
 
 .form-control:focus {
-    border-color: var(--laranja-telha);
-
-    box-shadow: 0 0 0 0.2rem rgba(156, 70, 21, 0.12);
+  border-color: var(--laranja-telha);
+  box-shadow: 0 0 0 3px rgba(156, 70, 21, 0.12);
 }
 
-
-/* ================================
-   BOTÃO
-================================ */
-
-.btn-primary {
-    font-family: 'Jost', sans-serif;
-    font-weight: 500;
-
-    background-color: var(--laranja-telha) !important;
-
-    border-color: var(--laranja-telha) !important;
-
-    border-radius: 10px;
-
-    padding: 12px;
+.form-control::placeholder {
+  color: rgba(43, 43, 43, 0.4);
 }
 
-.btn-primary:hover {
-    background-color: #80370f !important;
-
-    border-color: #80370f !important;
+/* Botão principal já herda o estilo assimétrico de .btn-primary em home.css */
+.btn-lg {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  margin-top: 0.5rem;
 }
 
-
-/* ================================
-   LINK PARA LOGIN
-================================ */
-
+/* Link para login */
 .link-login {
-    color: var(--laranja-telha);
-
-    font-weight: 600;
-
-    text-decoration: none;
+  color: var(--laranja-telha);
+  text-decoration: none;
+  font-weight: 600;
 }
 
 .link-login:hover {
-    text-decoration: underline;
-}
-
-
-/* ================================
-   RESPONSIVIDADE
-================================ */
-
-@media (max-width: 576px) {
-
-    .cadastro-container {
-        padding: 25px 15px;
-    }
-
-    .cadastro-box {
-        padding: 30px 22px;
-
-        border-radius: 18px;
-    }
-
-    .cadastro-box h1 {
-        font-size: 1.7rem;
-    }
-
-    .marca-nome {
-        font-size: 1.15rem;
-    }
-
-    .marca-tag {
-        font-size: 0.85rem;
-    }
+  text-decoration: underline;
 }
