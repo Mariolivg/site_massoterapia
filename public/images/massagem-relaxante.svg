@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de paisagem calma com sol suave e colinas verdes">
+  <defs>
+    <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ece0"/>
+      <stop offset="1" stop-color="#e2d6bb"/>
+    </linearGradient>
+    <linearGradient id="sol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e9c19b"/>
+      <stop offset="1" stop-color="#d79a6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#ceu)"/>
+  <circle cx="560" cy="205" r="92" fill="url(#sol)" opacity=".9"/>
+  <circle cx="560" cy="205" r="128" fill="none" stroke="#d79a6b" stroke-width="2" opacity=".35"/>
+  <circle cx="560" cy="205" r="168" fill="none" stroke="#d79a6b" stroke-width="1.5" opacity=".2"/>
+  <path d="M0 360 C140 300 260 320 380 350 C520 385 650 330 800 340 L800 600 L0 600 Z" fill="#a59973" opacity=".55"/>
+  <path d="M0 420 C120 370 250 400 380 425 C520 452 660 400 800 415 L800 600 L0 600 Z" fill="#7b8767" opacity=".8"/>
+  <path d="M0 490 C150 450 290 480 420 500 C560 520 680 480 800 490 L800 600 L0 600 Z" fill="#4a5942"/>
+  <g fill="#4a5942" opacity=".85">
+    <path d="M150 300 C165 270 195 262 214 270 C206 296 180 312 150 300 Z"/>
+    <path d="M120 250 C130 228 152 222 166 229 C160 249 140 260 120 250 Z" opacity=".7"/>
+    <path d="M300 215 C312 195 334 190 347 197 C341 215 322 224 300 215 Z" opacity=".55"/>
+  </g>
+  <g stroke="#f9f8f3" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round">
+    <path d="M90 545 C130 535 170 555 210 545"/>
+    <path d="M520 560 C570 548 620 570 670 558"/>
+  </g>
+</svg>

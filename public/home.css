@@ -1,0 +1,563 @@
+/* 1. REGISTRO LOCAL DAS FONTES (OFFLINE) */
+
+/* --- Fonte: Work Sans (corpo de texto) ---
+   Fonte variável: um único arquivo cobre os pesos 100 a 900. */
+@font-face {
+  font-family: 'Work Sans';
+  src: url('fonts/WorkSans[wght].ttf') format('truetype-variations'),
+       url('fonts/WorkSans[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Work Sans';
+  src: url('fonts/WorkSans-Italic[wght].ttf') format('truetype-variations'),
+       url('fonts/WorkSans-Italic[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+/* --- Fonte: Jost (menu, botões, elementos de UI) ---
+   Fonte variável: um único arquivo cobre os pesos 100 a 900. */
+@font-face {
+  font-family: 'Jost';
+  src: url('fonts/Jost[wght].ttf') format('truetype-variations'),
+       url('fonts/Jost[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Jost';
+  src: url('fonts/Jost-Italic[wght].ttf') format('truetype-variations'),
+       url('fonts/Jost-Italic[wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+/* --- Fonte: Marcellus (nome da marca / logotipo) --- */
+@font-face {
+  font-family: 'Marcellus';
+  src: url('fonts/Marcellus-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* --- Fonte: Fraunces (títulos de seção e taglines em itálico) ---
+   Fonte variável: um único arquivo cobre pesos e tamanho óptico. */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/Fraunces[SOFT,WONK,opsz,wght].ttf') format('truetype-variations'),
+       url('fonts/Fraunces[SOFT,WONK,opsz,wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('fonts/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf') format('truetype-variations'),
+       url('fonts/Fraunces-Italic[SOFT,WONK,opsz,wght].ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: italic;
+}
+
+
+/* Cores e design */
+:root {
+  --laranja-telha: #9c4615;
+  --verde-natureza: #4a5942;
+  --bege-suave: #a59973;
+  --bege-fundo: #f9f8f3; /* Versão bem clarinha do bege para fundos */
+  --texto-escuro: #2b2b2b;
+}
+
+
+/* Fonte principal do site (textos corridos) */
+body {
+  font-family: 'Work Sans', sans-serif;
+  color: var(--texto-escuro);
+  background-color: #ffffff;
+}
+
+/* Espaçamento generoso entre seções — o respiro é parte do minimalismo */
+.section-py {
+  padding: 6rem 0;
+}
+
+/* Divisor fino e discreto entre seções, no lugar de bordas cheias */
+.divisor-fino {
+  height: 2px;
+  width: 64px;
+  margin: 0 auto;
+  background-color: var(--verde-natureza);
+  opacity: 0.35;
+  border-radius: 2px;
+}
+
+/* Fade-in suave ao rolar a página */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.fade-in-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Elementos de UI: menu e botões usam Jost, sans minimalista */
+.navbar-nav .nav-link,
+.btn {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+}
+
+/* Títulos de seção: Fraunces, serifada suave e orgânica */
+h1, h2, h3,
+.sobre-titulo {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+}
+
+/* Toque emocional: Fraunces itálico nas taglines */
+header .lead,
+.tagline {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--verde-natureza) !important;
+}
+
+
+/* 4. CLASSES UTILITÁRIAS DE FONTE (opcionais, caso precise em outros pontos) */
+.jost-medium {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.fraunces-medium {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.fraunces-italic {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-style: italic;
+}
+
+
+/* 5. PERSONALIZAÇÃO DE COMPONENTES E CORES (BOOTSTRAP OVERRIDES)*/
+
+/* Navbar e Cabeçalho */
+.bg-custom-verde {
+  background-color: var(--verde-natureza) !important;
+}
+
+/* Nome da marca: Marcellus, serifada quieta e elegante */
+.navbar-brand-name {
+  font-family: 'Marcellus', serif;
+  font-weight: 400;
+  font-size: 1.55rem;
+}
+
+.navbar-brand-tag {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1rem;
+  opacity: 0.85;
+}
+
+/* Botões da navbar (Entrar / Cadastrar) — menores que os CTAs de seção */
+.navbar .btn {
+  padding: 0.35rem 1rem;
+  font-size: 0.875rem;
+  border-radius: 4px 10px 4px 10px;
+}
+
+/* Botão Principal (Laranja Telha) — acento raro, reservado ao CTA do herói */
+.btn-primary {
+  background-color: var(--laranja-telha) !important;
+  border-color: var(--laranja-telha) !important;
+  color: #ffffff !important;
+  border-radius: 4px 14px 4px 14px;
+  padding: 0.65rem 1.75rem;
+}
+
+.btn-primary:hover {
+  background-color: #80370f !important; /* Tom levemente mais escuro no hover */
+  border-color: #80370f !important;
+}
+
+/* Botão Secundário — contorno fino em verde-natureza, usado nas ações repetidas */
+.btn-outline-verde {
+  color: var(--verde-natureza);
+  border: 1px solid var(--verde-natureza);
+  background-color: transparent;
+  border-radius: 4px 14px 4px 14px;
+  padding: 0.55rem 1.5rem;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  display: inline-block;
+}
+
+.btn-outline-verde:hover {
+  background-color: var(--verde-natureza);
+  color: #ffffff;
+}
+
+/* Seções e Fundos */
+.bg-bege-suave {
+  background-color: var(--bege-fundo) !important;
+}
+
+/* Destaques de Texto e Bordas */
+.text-laranja {
+  color: var(--laranja-telha) !important;
+}
+
+.text-verde {
+  color: var(--verde-natureza) !important;
+}
+
+.border-bege {
+  border-color: var(--bege-suave) !important;
+}
+
+/*Sessão de serviços — cards uniformes com espaço para imagem*/
+
+.servicos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.servico-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(165, 153, 115, 0.3);
+  border-radius: 4px 20px 4px 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.servico-imagem-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.servico-imagem-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.92) sepia(0.06) contrast(1.02);
+}
+
+.servico-numero {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: rgba(74, 89, 66, 0.55);
+  padding: 2px 12px;
+  border-radius: 4px 10px 4px 10px;
+}
+
+.servico-conteudo {
+  padding: 1.5rem 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.servico-titulo {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  color: var(--texto-escuro);
+  margin-bottom: 0.5rem;
+}
+
+.servico-texto {
+  color: var(--texto-escuro);
+  opacity: 0.75;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.servico-preco {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--verde-natureza);
+  margin-bottom: 1.25rem;
+}
+
+.servico-card .btn-outline-verde {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+@media (max-width: 767px) {
+  .servicos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sobre-section {
+  background-color: var(--bege-fundo);
+}
+
+.sobre-box {
+  background-color: #ffffff;
+  border-radius: 24px;
+  padding: 50px;
+  box-shadow: 0 8px 30px rgba(74, 89, 66, 0.10);
+  border: 1px solid rgba(165, 153, 115, 0.25);
+}
+
+.sobre-subtitulo {
+  display: block;
+  color: var(--laranja-telha);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.15rem;
+  margin-bottom: 8px;
+}
+
+.sobre-titulo {
+  color: var(--verde-natureza);
+  margin-bottom: 20px;
+}
+
+.sobre-box p {
+  color: var(--texto-escuro);
+  line-height: 1.8;
+}
+
+.foto-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.foto-blob {
+  position: absolute;
+  top: -18px;
+  left: -22px;
+  width: 105%;
+  height: 105%;
+  background-color: var(--bege-suave);
+  opacity: 0.55;
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  z-index: 0;
+}
+
+.foto-moldura {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  padding: 10px;
+  background-color: var(--bege-suave);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(43, 43, 43, 0.12);
+}
+
+.foto-kemily {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+  filter: saturate(0.92) sepia(0.08) contrast(1.03);
+}
+
+/*Sessão de contato*/
+
+.contato-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 28px;
+  align-items: stretch;
+}
+
+.contato-info {
+  background-color: #ffffff;
+  border: 1px solid rgba(165, 153, 115, 0.3);
+  border-radius: 4px 20px 4px 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.contato-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--texto-escuro);
+}
+
+.contato-item i {
+  font-size: 1.15rem;
+  color: var(--verde-natureza);
+  flex-shrink: 0;
+}
+
+.contato-item a {
+  color: var(--texto-escuro);
+  text-decoration: none;
+}
+
+.contato-item a:hover {
+  color: var(--laranja-telha);
+}
+
+/* Ênfase no Instagram — sutil, sem competir com o CTA principal */
+.contato-instagram {
+  background-color: #ffffff;
+  border: 1px solid var(--laranja-telha);
+  border-radius: 4px 20px 4px 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.contato-instagram:hover {
+  background-color: rgba(156, 70, 21, 0.06);
+  transform: translateY(-3px);
+}
+
+.contato-instagram i {
+  font-size: 2rem;
+  color: var(--laranja-telha);
+  margin-bottom: 0.75rem;
+}
+
+.contato-instagram-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--texto-escuro);
+  opacity: 0.65;
+  margin-bottom: 0.35rem;
+}
+
+.contato-instagram-handle {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--laranja-telha);
+}
+
+.footer-instagram {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.footer-instagram:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .contato-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+================================ */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #fff;
+  font-size: 1.9rem;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-flutuante:hover,
+.whatsapp-flutuante:focus-visible {
+  color: #fff;
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 767px) {
+  .whatsapp-flutuante {
+    right: 14px;
+    bottom: 14px;
+    width: 54px;
+    height: 54px;
+  }
+}
+
+/* ===== Aviso de férias (topo do site) ===== */
+.banner-aviso {
+    background: #fff3d6;
+    border-bottom: 1px solid #f0dca0;
+    color: #5b4a1e;
+    padding: .65rem 1rem;
+    text-align: center;
+    font-size: .95rem;
+}
+.banner-aviso.banner-agora { background: #f7e3c4; border-bottom-color: #e6c791; }
+.banner-aviso .banner-extra { font-style: italic; }
+
+/* ===== Cursos em "Sobre mim" ===== */
+.sobre-cursos-titulo { font-size: 1.05rem; margin-top: 1.5rem; margin-bottom: .5rem; }
+.lista-cursos { list-style: none; padding: 0; margin: 0 0 .5rem; }
+.lista-cursos li { padding: .35rem 0 .35rem 1.4rem; position: relative; border-bottom: 1px dotted #d9d4c5; }
+.lista-cursos li::before { content: ""; position: absolute; left: .2rem; top: .95rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--verde-natureza, #4a5942); }
+.lista-cursos .curso-detalhe { display: block; font-size: .85rem; color: #6b6b6b; }
+
+/* ===== Mapa na seção de contato ===== */
+.contato-mapa { margin-top: 28px; }
+.contato-mapa iframe {
+  display: block;
+  width: 100%;
+  height: 340px;
+  border: 1px solid rgba(165, 153, 115, 0.3);
+  border-radius: 4px 20px 4px 20px;
+}
+.contato-mapa-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; justify-content: center; }
+@media (max-width: 767px) { .contato-mapa iframe { height: 280px; } }

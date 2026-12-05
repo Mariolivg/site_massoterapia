@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <title>Meu perfil | Kemily Oliveira | Toque & Equilibrium</title>
+    <meta name="robots" content="noindex">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        body { background: var(--bege-fundo, #f9f8f3); }
+        .secao-titulo { font-family: 'Fraunces', serif; font-size: 1.3rem; margin-bottom: .25rem; }
+        .secao-sub { color: #6b6b6b; font-size: .9rem; margin-bottom: 1rem; }
+        .painel-form { background: #fff; border: 1px solid #e5dfcf; border-radius: .75rem; padding: 1.25rem; }
+        .sessao { border-left: 4px solid var(--verde-natureza, #4a5942); }
+        .sessao.feita { border-left-color: #9a9a9a; }
+        .sessao.cancelada { border-left-color: #d9d4c5; opacity: .8; }
+        .sessao.aguardando { border-left-color: var(--laranja-telha, #9c4615); }
+        .sessao .btn-sm { padding: .25rem .6rem; font-size: .875rem; border-radius: .25rem; }
+        .resumo { background: #fff; border: 1px solid #e5dfcf; border-radius: .75rem; padding: .75rem 1.25rem; }
+        .resumo .valor { font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--verde-natureza, #4a5942); line-height: 1.1; }
+        .resumo .rotulo { font-size: .85rem; color: #6b6b6b; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-custom-verde">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><span class="navbar-brand-name">Kemily Oliveira</span> <span class="navbar-brand-tag">| Toque & Equilibrium</span></a>
+            <div class="d-flex align-items-center gap-3">
+                <span id="saudacao" class="text-white small d-none d-md-inline"></span>
+                <a href="agendar.html" class="btn btn-primary btn-sm">Agendar sessão</a>
+                <button id="sair" class="btn btn-outline-light btn-sm" type="button">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-5" style="max-width: 860px;">
+
+        <div id="aviso" class="alert d-none" role="alert"></div>
+
+        <h1 class="h2 mb-4" style="font-family: 'Fraunces', serif;">Meu perfil</h1>
+
+        <!-- ================= SESSÕES ================= -->
+        <section class="mb-5" aria-labelledby="t-proximas">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                <div>
+                    <h2 id="t-proximas" class="secao-titulo">Próximas sessões</h2>
+                    <p class="secao-sub mb-0" id="regra-cancelamento"></p>
+                </div>
+                <a href="agendar.html" class="btn btn-outline-verde btn-sm"><i class="bi bi-plus-lg"></i> Agendar nova sessão</a>
+            </div>
+            <div id="proximas"></div>
+        </section>
+
+        <section class="mb-5" aria-labelledby="t-historico">
+            <h2 id="t-historico" class="secao-titulo">Histórico</h2>
+            <p class="secao-sub">Sessões em que você já esteve com a Kemily.</p>
+            <div id="resumo" class="row g-3 mb-3"></div>
+            <div id="historico"></div>
+            <details id="bloco-canceladas" class="mt-3 d-none">
+                <summary class="small text-muted" style="cursor: pointer;" id="resumo-canceladas"></summary>
+                <div id="canceladas" class="mt-2"></div>
+            </details>
+        </section>
+
+        <!-- ================= DADOS ================= -->
+        <section class="mb-5" aria-labelledby="t-dados">
+            <h2 id="t-dados" class="secao-titulo">Meus dados</h2>
+            <p class="secao-sub">Mantenha seu contato atualizado para a Kemily conseguir falar com você.</p>
+
+            <form id="form-perfil" class="painel-form" novalidate>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <label for="p-nome" class="form-label small mb-1">Nome completo</label>
+                        <input id="p-nome" class="form-control" maxlength="100" autocomplete="name" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="p-telefone" class="form-label small mb-1">Telefone / WhatsApp (com DDD)</label>
+                        <input id="p-telefone" class="form-control" inputmode="tel" autocomplete="tel" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label for="p-email" class="form-label small mb-1">E-mail</label>
+                        <input id="p-email" type="email" class="form-control" maxlength="150" autocomplete="email" required>
+                    </div>
+                    <div id="bloco-senha-email" class="col-md-6 d-none">
+                        <label for="p-senha-email" class="form-label small mb-1">Sua senha atual</label>
+                        <input id="p-senha-email" type="password" class="form-control" autocomplete="current-password">
+                        <div class="form-text">Pedimos a senha porque o e-mail é o que você usa para entrar.</div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h3 class="h6 mb-1">Informações importantes para o atendimento</h3>
+                <p class="secao-sub mb-2">A Kemily lê isto antes da sua sessão. Conte o que ela precisa saber: alergias, gestação, cirurgias ou lesões recentes, dores, medicamentos, preferência de pressão...</p>
+                <textarea id="p-observacoes" class="form-control" rows="5" maxlength="1000" placeholder="Ex.: Tenho alergia a óleo de amêndoas. Dor na lombar há 2 meses. Prefiro pressão leve."></textarea>
+                <div class="form-text text-end"><span id="contador">0</span>/1000</div>
+
+                <div class="d-flex align-items-center gap-3 mt-3">
+                    <button id="salvar-perfil" class="btn btn-primary" type="submit">Salvar alterações</button>
+                    <span id="salvo" class="small text-success d-none"><i class="bi bi-check-circle"></i> Salvo!</span>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= SENHA ================= -->
+        <section>
+            <details id="conta">
+                <summary class="h5" style="cursor: pointer; font-family: 'Fraunces', serif;">Alterar minha senha</summary>
+                <div class="painel-form mt-3" style="max-width: 420px;">
+                    <div class="mb-2">
+                        <label for="senha-atual" class="form-label small mb-0">Senha atual</label>
+                        <input type="password" id="senha-atual" class="form-control" autocomplete="current-password">
+                    </div>
+                    <div class="mb-2">
+                        <label for="senha-nova" class="form-label small mb-0">Nova senha</label>
+                        <input type="password" id="senha-nova" class="form-control" autocomplete="new-password" minlength="8">
+                        <div class="form-text">Mínimo de 8 caracteres.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="senha-confirmar" class="form-label small mb-0">Repita a nova senha</label>
+                        <input type="password" id="senha-confirmar" class="form-control" autocomplete="new-password">
+                    </div>
+                    <button id="salvar-senha" class="btn btn-primary" type="button">Salvar nova senha</button>
+                </div>
+            </details>
+        </section>
+    </main>
+
+    <a id="whatsapp" class="whatsapp-flutuante" href="#" target="_blank" rel="noopener" aria-label="Falar com a Kemily no WhatsApp">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/banner.js"></script>
+    <script src="js/perfil.js"></script>
+</body>
+</html>

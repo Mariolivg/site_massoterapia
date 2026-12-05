@@ -1,0 +1,48 @@
+.login {
+  min-height: 100vh;
+}
+
+.bg-image {
+  background-image: linear-gradient(160deg, #4a5942 0%, #a59973 100%);
+}
+
+.login-heading {
+  font-weight: 300;
+}
+
+.btn-login {
+  font-size: 0.9rem;
+  letter-spacing: 0.05rem;
+  padding: 0.75rem 1rem;
+}
+.marca-login {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  font-family: 'Marcellus', serif;
+  font-size: 1.15rem;
+  color: var(--verde-natureza);
+  text-decoration: none;
+}
+
+.marca-login:hover {
+  color: var(--laranja-telha);
+}
+
+/* Links, caixinha e campos nas cores da marca (em vez do azul padrão do Bootstrap) */
+.login a:not(.marca-login) {
+  color: var(--verde-natureza);
+}
+
+.login a:not(.marca-login):hover {
+  color: var(--laranja-telha);
+}
+
+.login .form-check-input:checked {
+  background-color: var(--verde-natureza);
+  border-color: var(--verde-natureza);
+}
+
+.login .form-control:focus {
+  border-color: var(--verde-natureza);
+  box-shadow: 0 0 0 0.2rem rgba(74, 89, 66, 0.2);
+}

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de folhas e pedras em tons de verde e bege">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3ece0"/>
+      <stop offset="1" stop-color="#e0d5ba"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fundo)"/>
+  <circle cx="400" cy="290" r="170" fill="#ffffff" opacity=".35"/>
+  <ellipse cx="400" cy="470" rx="200" ry="24" fill="#4a5942" opacity=".18"/>
+  <ellipse cx="400" cy="430" rx="120" ry="42" fill="#7b8767"/>
+  <ellipse cx="400" cy="418" rx="120" ry="38" fill="#8d9a77"/>
+  <ellipse cx="404" cy="368" rx="82" ry="30" fill="#a59973"/>
+  <ellipse cx="404" cy="358" rx="82" ry="27" fill="#bdb28d"/>
+  <path d="M400 130 C450 190 452 260 400 320 C348 260 350 190 400 130 Z" fill="#4a5942" opacity=".85"/>
+  <path d="M400 170 L400 300" stroke="#f9f8f3" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <path d="M200 470 C215 430 250 420 272 430 C262 460 232 478 200 470 Z" fill="#9c4615" opacity=".55"/>
+  <path d="M620 470 C605 440 575 432 556 440 C566 462 592 476 620 470 Z" fill="#7b8767" opacity=".7"/>
+</svg>

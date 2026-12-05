@@ -1,0 +1,183 @@
+:root {
+    --laranja-telha: #9c4615;
+    --verde-natureza: #4a5942;
+    --bege-suave: #a59973;
+    --bege-fundo: #f9f8f3;
+    --texto-escuro: #2b2b2b;
+}
+body {
+    font-family: 'Work Sans', sans-serif;
+    color: var(--texto-escuro);
+}
+
+
+/* ================================
+   ÁREA DE CADASTRO
+================================ */
+
+.cadastro-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--bege-fundo);
+
+    padding: 40px 20px;
+}
+
+
+/* ================================
+   BOX DO FORMULÁRIO
+================================ */
+
+.cadastro-box {
+    width: 100%;
+    max-width: 560px;
+
+    background-color: #ffffff;
+
+    padding: 45px;
+
+    border-radius: 24px;
+
+    box-shadow: 0 10px 35px rgba(74, 89, 66, 0.12);
+
+    border: 1px solid rgba(165, 153, 115, 0.25);
+}
+
+
+/* ================================
+   MARCA
+================================ */
+
+.marca {
+    display: inline-block;
+
+    color: var(--verde-natureza);
+
+    font-family: 'Old Standard TT', serif;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    margin-bottom: 25px;
+}
+
+.marca:hover {
+    color: var(--laranja-telha);
+}
+
+
+/* ================================
+   TÍTULO
+================================ */
+
+.cadastro-box h1 {
+    color: var(--verde-natureza);
+
+    font-size: 2rem;
+
+    margin-bottom: 10px;
+}
+
+.texto-introducao {
+    color: #666666;
+
+    line-height: 1.6;
+
+    margin-bottom: 30px;
+}
+
+
+/* ================================
+   FORMULÁRIO
+================================ */
+
+.form-label {
+    font-weight: 500;
+
+    color: var(--texto-escuro);
+}
+
+.form-control {
+    min-height: 50px;
+
+    border: 1px solid #d8d5cc;
+
+    border-radius: 10px;
+
+    padding: 12px 15px;
+}
+
+.form-control:focus {
+    border-color: var(--laranja-telha);
+
+    box-shadow: 0 0 0 0.2rem rgba(156, 70, 21, 0.12);
+}
+
+
+/* ================================
+   BOTÃO
+================================ */
+
+.btn-primary {
+    background-color: var(--laranja-telha) !important;
+
+    border-color: var(--laranja-telha) !important;
+
+    border-radius: 10px;
+
+    padding: 12px;
+}
+
+.btn-primary:hover {
+    background-color: #80370f !important;
+
+    border-color: #80370f !important;
+}
+
+
+/* ================================
+   LINK PARA LOGIN
+================================ */
+
+.link-login {
+    color: var(--laranja-telha);
+
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.link-login:hover {
+    text-decoration: underline;
+}
+
+
+/* ================================
+   RESPONSIVIDADE
+================================ */
+
+@media (max-width: 576px) {
+
+    .cadastro-container {
+        padding: 25px 15px;
+    }
+
+    .cadastro-box {
+        padding: 30px 22px;
+
+        border-radius: 18px;
+    }
+
+    .cadastro-box h1 {
+        font-size: 1.7rem;
+    }
+
+    .marca {
+        font-size: 1.1rem;
+    }
+}

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de pedras empilhadas em equilíbrio ao lado de folhas">
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="1" stop-color="#e6dcc4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#fundo)"/>
+  <circle cx="400" cy="270" r="200" fill="#ffffff" opacity=".35"/>
+  <ellipse cx="400" cy="500" rx="230" ry="26" fill="#4a5942" opacity=".18"/>
+  <ellipse cx="400" cy="468" rx="150" ry="52" fill="#7b8767"/>
+  <ellipse cx="400" cy="452" rx="150" ry="46" fill="#8d9a77"/>
+  <ellipse cx="404" cy="390" rx="112" ry="40" fill="#9c4615" opacity=".9"/>
+  <ellipse cx="404" cy="378" rx="112" ry="36" fill="#b5602a" opacity=".9"/>
+  <ellipse cx="398" cy="324" rx="78" ry="30" fill="#a59973"/>
+  <ellipse cx="398" cy="314" rx="78" ry="27" fill="#bdb28d"/>
+  <ellipse cx="402" cy="272" rx="48" ry="21" fill="#4a5942"/>
+  <ellipse cx="402" cy="264" rx="48" ry="18" fill="#5d6e53"/>
+  <ellipse cx="400" cy="232" rx="26" ry="13" fill="#9c4615" opacity=".85"/>
+  <g fill="#4a5942">
+    <path d="M610 500 C600 440 620 380 660 340 C672 400 654 460 610 500 Z" opacity=".9"/>
+    <path d="M610 500 C640 450 700 430 740 440 C720 480 670 505 610 500 Z" opacity=".7"/>
+    <path d="M610 500 C570 460 520 450 490 462 C510 496 560 508 610 500 Z" opacity=".55"/>
+  </g>
+  <path d="M150 520 C170 480 200 470 225 476 C215 505 185 525 150 520 Z" fill="#a59973" opacity=".7"/>
+  <path d="M110 540 C125 515 148 510 165 515 C158 534 135 546 110 540 Z" fill="#7b8767" opacity=".7"/>
+</svg>

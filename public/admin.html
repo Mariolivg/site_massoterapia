@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <title>Painel | Kemily Oliveira | Toque & Equilibrium</title>
+    <meta name="robots" content="noindex">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="home.css">
+    <style>
+        body { background: var(--bege-fundo, #f9f8f3); }
+        .abas { border-bottom: 1px solid #ddd6c3; gap: .25rem; }
+        .aba { border: 0; background: none; padding: .6rem 1rem; font-family: 'Jost', sans-serif; color: #6b6b6b; border-bottom: 3px solid transparent; }
+        .aba.ativa { color: var(--verde-natureza, #4a5942); border-bottom-color: var(--verde-natureza, #4a5942); font-weight: 600; }
+        .dia-titulo { font-family: 'Fraunces', serif; margin: 1.5rem 0 .5rem; font-size: 1.15rem; }
+        .sessao { border-left: 4px solid var(--verde-natureza, #4a5942); }
+        .sessao.concluido { border-left-color: #9a9a9a; }
+        .sessao.pendente { border-left-color: var(--laranja-telha, #9c4615); }
+        .indicador { background: #fff; border: 1px solid #e5dfcf; border-radius: .75rem; padding: 1rem 1.25rem; height: 100%; }
+        .indicador .valor { font-family: 'Fraunces', serif; font-size: 1.7rem; color: var(--verde-natureza, #4a5942); }
+        .indicador .rotulo { font-size: .85rem; color: #6b6b6b; }
+        .linha-dia { background: #fff; border: 1px solid #e5dfcf; border-radius: .75rem; padding: .75rem 1.25rem; margin-bottom: .5rem; }
+        .linha-dia .form-check-input:checked { background-color: var(--verde-natureza, #4a5942); border-color: var(--verde-natureza, #4a5942); }
+        .linha-dia.desligado { background: #f3f1ea; }
+        .linha-dia .nome-dia { font-weight: 600; min-width: 9.5rem; }
+        .linha-dia input[type=time] { width: 7.5rem; }
+        .observacoes-cliente { background: #fff8e6; border: 1px solid #f0dca0; border-radius: .5rem; padding: .35rem .6rem; font-size: .85rem; white-space: pre-line; }
+        .painel-form { background: #fff; border: 1px solid #e5dfcf; border-radius: .75rem; padding: 1rem 1.25rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-custom-verde">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><span class="navbar-brand-name">Kemily Oliveira</span> <span class="navbar-brand-tag">| Painel</span></a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="index.html" class="text-white small">Ver o site</a>
+                <button id="sair" class="btn btn-outline-light btn-sm" type="button">Sair</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4" style="max-width: 980px;">
+        <div id="aviso" class="alert d-none" role="alert"></div>
+
+        <div id="restrito" class="alert alert-warning d-none">
+            Esta área é só para a Kemily. <a href="agendar.html">Ir para meus agendamentos</a>
+        </div>
+
+        <div id="conteudo" class="d-none">
+            <div class="abas d-flex flex-wrap mb-4" role="tablist">
+                <button class="aba ativa" data-aba="agenda" type="button"><i class="bi bi-calendar3"></i> Agenda</button>
+                <button class="aba" data-aba="ganhos" type="button"><i class="bi bi-cash-coin"></i> Ganhos e tempo</button>
+                <button class="aba" data-aba="clientes" type="button"><i class="bi bi-people"></i> Clientes</button>
+                <button class="aba" data-aba="horarios" type="button"><i class="bi bi-clock"></i> Horários</button>
+                <button class="aba" data-aba="site" type="button"><i class="bi bi-window"></i> Meu site</button>
+                <button class="aba" data-aba="folgas" type="button"><i class="bi bi-moon-stars"></i> Folgas</button>
+                <button class="aba" data-aba="servicos" type="button"><i class="bi bi-tags"></i> Serviços</button>
+                <button class="aba" data-aba="conta" type="button"><i class="bi bi-person-gear"></i> Minha conta</button>
+            </div>
+
+            <!-- ================= AGENDA ================= -->
+            <section id="aba-agenda">
+                <div id="lembretes" class="alert alert-success d-none">
+                    <strong><i class="bi bi-whatsapp"></i> Lembretes para enviar</strong> <span id="lembretes-qtd" class="small"></span>
+                    <p class="small mb-2">Sessões dos próximos 3 dias que ainda não receberam lembrete. Clique em "Enviar lembrete": o WhatsApp abre com a mensagem pronta e é só apertar enviar.</p>
+                    <div id="lista-lembretes"></div>
+                </div>
+
+                <div id="pendentes" class="alert alert-warning d-none">
+                    <strong>Para confirmar:</strong> estes atendimentos já passaram. Marque como realizado para contar nos ganhos.
+                    <div id="lista-pendentes" class="mt-2"></div>
+                </div>
+
+                <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+                    <div>
+                        <label for="de" class="form-label small mb-0">De</label>
+                        <input type="date" id="de" class="form-control form-control-sm">
+                    </div>
+                    <div>
+                        <label for="ate" class="form-label small mb-0">Até</label>
+                        <input type="date" id="ate" class="form-control form-control-sm">
+                    </div>
+                    <button id="atualizar" class="btn btn-sm btn-outline-verde" type="button">Atualizar</button>
+                    <button id="novo" class="btn btn-sm btn-primary ms-auto" type="button"><i class="bi bi-plus-lg"></i> Novo agendamento</button>
+                </div>
+
+                <div id="form-novo" class="painel-form mb-4 d-none">
+                    <h2 class="h6 mb-3">Novo agendamento <span class="text-muted fw-normal">(vale qualquer dia e horário)</span></h2>
+                    <div class="mb-3">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tipo-cliente" id="tc-nova" value="nova" checked>
+                            <label class="form-check-label" for="tc-nova">Cliente nova</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="tipo-cliente" id="tc-existente" value="existente">
+                            <label class="form-check-label" for="tc-existente">Cliente já cadastrada</label>
+                        </div>
+                    </div>
+                    <div id="bloco-nova" class="row g-2 mb-3">
+                        <div class="col-md-6"><input id="n-nome" class="form-control" placeholder="Nome da cliente" maxlength="100"></div>
+                        <div class="col-md-6"><input id="n-telefone" class="form-control" placeholder="Telefone com DDD (opcional)" inputmode="tel"></div>
+                    </div>
+                    <div id="bloco-existente" class="row g-2 mb-3 d-none">
+                        <div class="col-md-5"><input id="busca-cliente" class="form-control" placeholder="Buscar por nome, telefone ou e-mail"></div>
+                        <div class="col-md-7"><select id="sel-cliente" class="form-select"></select></div>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-4"><label class="form-label small mb-0" for="n-servico">Serviço</label><select id="n-servico" class="form-select"></select></div>
+                        <div class="col-6 col-md-3"><label class="form-label small mb-0" for="n-data">Dia</label><input type="date" id="n-data" class="form-control"></div>
+                        <div class="col-6 col-md-2"><label class="form-label small mb-0" for="n-hora">Hora</label><input type="time" id="n-hora" class="form-control" step="900"></div>
+                        <div class="col-md-3"><label class="form-label small mb-0" for="n-valor">Valor combinado (R$)</label><input id="n-valor" class="form-control" placeholder="padrão do serviço" inputmode="decimal"></div>
+                    </div>
+                    <button id="salvar-novo" class="btn btn-primary" type="button">Salvar agendamento</button>
+                    <button id="cancelar-novo" class="btn btn-link" type="button">Fechar</button>
+                </div>
+
+                <div id="agenda"></div>
+            </section>
+
+            <!-- ================= GANHOS ================= -->
+            <section id="aba-ganhos" class="d-none">
+                <div class="d-flex align-items-center gap-2 mb-3">
+                    <label for="mes" class="form-label mb-0">Mês</label>
+                    <select id="mes" class="form-select" style="max-width: 240px;"></select>
+                </div>
+                <div id="indicadores" class="row g-3 mb-4"></div>
+                <h2 class="h6">Por serviço (atendimentos realizados)</h2>
+                <div id="por-servico"></div>
+            </section>
+
+            <!-- ================= CLIENTES ================= -->
+            <section id="aba-clientes" class="d-none">
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6"><input id="busca-clientes" class="form-control" placeholder="Buscar por nome, telefone ou e-mail"></div>
+                </div>
+                <div id="senha-temp" class="alert alert-success d-none"></div>
+                <div id="lista-clientes"></div>
+                <p class="small text-muted mt-2">Mostra até 100 clientes. Use a busca para achar uma específica.</p>
+            </section>
+
+            <!-- ================= HORÁRIOS DE ATENDIMENTO ================= -->
+            <section id="aba-horarios" class="d-none">
+                <!-- Férias -->
+                <div class="painel-form mb-4">
+                    <h2 class="h6 mb-1"><i class="bi bi-brightness-high"></i> Férias</h2>
+                    <p class="text-muted small mb-3">
+                        Ao salvar, o site mostra um <strong>aviso no topo</strong> (durante as férias e alguns dias antes de começarem)
+                        e <strong>não oferece horários</strong> nesses dias. Quem já estava marcada não é cancelada: você vê a lista para avisar.
+                    </p>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fer-ini">Começa em</label><input type="date" id="fer-ini" class="form-control"></div>
+                        <div class="col-6 col-md-3"><label class="form-label small mb-0" for="fer-fim">Termina em (último dia)</label><input type="date" id="fer-fim" class="form-control"></div>
+                        <div class="col-md-6"><label class="form-label small mb-0" for="fer-msg">Recado no aviso (opcional)</label><input id="fer-msg" class="form-control" maxlength="200" placeholder="Ex.: Mensagens pelo WhatsApp serão respondidas na volta."></div>
+                    </div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <button id="salvar-ferias" class="btn btn-primary" type="button">Salvar férias</button>
+                        <button id="remover-ferias" class="btn btn-outline-secondary" type="button">Remover aviso de férias</button>
+                        <span id="status-ferias" class="small text-muted"></span>
+                    </div>
+                    <div id="aviso-ferias" class="alert alert-warning mt-3 mb-0 d-none"></div>
+                </div>
+
+                <h2 class="h6 mb-2"><i class="bi bi-clock"></i> Dias e horários de atendimento</h2>
+                <p class="text-muted small mb-3">
+                    Ligue os dias em que você atende e escolha a hora de começar e de terminar. Se quiser, marque uma <strong>pausa</strong> (ex.: almoço): nada é agendado nesse intervalo.
+                    O site passa a oferecer só esses horários. Sessões que já estão marcadas não mudam, mas você é avisada se alguma deixar de caber.
+                    Para um dia específico (feriado, férias), use a aba <strong>Folgas</strong>.
+                </p>
+                <div id="lista-horarios"></div>
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                    <button id="salvar-horarios" class="btn btn-primary" type="button">Salvar horários</button>
+                    <button id="copiar-horario" class="btn btn-outline-verde" type="button" title="Usa o horário do primeiro dia ligado em todos os outros dias ligados">Copiar o horário do primeiro dia para os outros</button>
+                </div>
+                <div id="aviso-horarios" class="alert alert-warning mt-3 mb-0 d-none"></div>
+            </section>
+
+            <!-- ================= MEU SITE (Sobre mim) ================= -->
+            <section id="aba-site" class="d-none">
+                <p class="text-muted small mb-3">Aqui você muda o que aparece na seção <strong>Sobre</strong> da página inicial: foto, texto e cursos. <a href="index.html#sobre" target="_blank" rel="noopener">Ver no site</a></p>
+                <div class="painel-form mb-3">
+                    <h2 class="h6 mb-3">Sobre mim</h2>
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                        <img id="sobre-previa" src="images/kemily.jpg" alt="Foto atual" width="96" height="96" style="object-fit: cover; border-radius: 50%; border: 1px solid #e5dfcf;">
+                        <div class="d-flex flex-wrap gap-2">
+                            <button id="sobre-trocar-foto" class="btn btn-sm btn-outline-verde" type="button"><i class="bi bi-camera"></i> Trocar foto</button>
+                            <button id="sobre-foto-padrao" class="btn btn-sm btn-outline-secondary" type="button">Voltar à foto original</button>
+                            <input id="sobre-arquivo" type="file" accept="image/*" class="d-none">
+                        </div>
+                    </div>
+                    <label for="sobre-texto-campo" class="form-label small mb-0">Texto</label>
+                    <textarea id="sobre-texto-campo" class="form-control" rows="9" maxlength="3000"></textarea>
+                    <div class="form-text">Separe os parágrafos com uma linha em branco. <span id="sobre-contador">0</span>/3000</div>
+
+                    <h3 class="h6 mt-4 mb-1">Cursos e formações</h3>
+                    <p class="text-muted small mb-2">Aparecem em uma lista abaixo do texto. Use o campo menor para a instituição e o ano (ex.: "Instituto X · 2025").</p>
+                    <div id="lista-cursos-admin"></div>
+                    <button id="add-curso" class="btn btn-sm btn-outline-verde mt-1" type="button"><i class="bi bi-plus-lg"></i> Adicionar curso</button>
+
+                    <div class="mt-4"><button id="salvar-sobre" class="btn btn-primary" type="button">Salvar Sobre mim</button></div>
+                </div>
+            </section>
+
+            <!-- ================= FOLGAS ================= -->
+            <section id="aba-folgas" class="d-none">
+                <div class="painel-form mb-4">
+                    <h2 class="h6 mb-3">Nova folga ou bloqueio</h2>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6 col-md-3"><label class="form-label small mb-0" for="f-ini-data">Começa em</label><input type="date" id="f-ini-data" class="form-control"></div>
+                        <div class="col-6 col-md-2"><label class="form-label small mb-0" for="f-ini-hora">às</label><input type="time" id="f-ini-hora" class="form-control" value="08:00"></div>
+                        <div class="col-6 col-md-3"><label class="form-label small mb-0" for="f-fim-data">Termina em</label><input type="date" id="f-fim-data" class="form-control"></div>
+                        <div class="col-6 col-md-2"><label class="form-label small mb-0" for="f-fim-hora">às</label><input type="time" id="f-fim-hora" class="form-control" value="17:00"></div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <div class="form-check"><input class="form-check-input" type="checkbox" id="f-dia-inteiro"><label class="form-check-label small" for="f-dia-inteiro">Dia(s) inteiro(s)</label></div>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-9"><input id="f-motivo" class="form-control" placeholder="Motivo (ex.: férias, consulta, feriado)" maxlength="200"></div>
+                        <div class="col-md-3 d-grid"><button id="salvar-folga" class="btn btn-primary" type="button">Bloquear</button></div>
+                    </div>
+                    <div id="aviso-folga" class="alert alert-warning mt-3 mb-0 d-none"></div>
+                </div>
+                <h2 class="h6">Próximas folgas</h2>
+                <div id="lista-folgas"></div>
+            </section>
+
+            <!-- ================= SERVIÇOS ================= -->
+            <section id="aba-servicos" class="d-none">
+                <p class="text-muted small">Mudar preço ou duração vale para os <strong>próximos</strong> agendamentos. Os já marcados e os ganhos passados não mudam. A foto de cada serviço você troca no botão "Trocar imagem" (aparece depois que o serviço é criado).</p>
+                <div id="lista-servicos"></div>
+                <h2 class="h6 mt-4">Novo serviço</h2>
+                <div id="novo-servico"></div>
+            </section>
+
+            <!-- ================= MINHA CONTA ================= -->
+            <section id="aba-conta" class="d-none">
+                <div class="painel-form" style="max-width: 420px;">
+                    <h2 class="h6 mb-3">Alterar minha senha</h2>
+                    <div class="mb-2"><label class="form-label small mb-0" for="c-atual">Senha atual</label><input type="password" id="c-atual" class="form-control" autocomplete="current-password"></div>
+                    <div class="mb-2"><label class="form-label small mb-0" for="c-nova">Nova senha (mínimo 8 caracteres)</label><input type="password" id="c-nova" class="form-control" autocomplete="new-password" minlength="8"></div>
+                    <div class="mb-3"><label class="form-label small mb-0" for="c-confirmar">Repita a nova senha</label><input type="password" id="c-confirmar" class="form-control" autocomplete="new-password"></div>
+                    <button id="salvar-conta" class="btn btn-primary" type="button">Salvar nova senha</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

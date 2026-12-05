@@ -2,14 +2,50 @@ services:
   app:
     build: .
     ports:
-      - "8080:80"
+      - "8080:80"            # o site abre em http://localhost:8080
+    environment:
+      DB_HOST: banco
+      DB_NAME: site_massoterapia
+      DB_USER: app
+      DB_SENHA: ${DB_SENHA:-trocar-esta-senha}
+      WHATSAPP: ${WHATSAPP:-5551900000000}
+      ENDERECO: ${ENDERECO:-Casa Plena Rosalina Aguiar - R. João Nicomedes Lentz, 603 - Garopaba-SC}
+      ABRE: ${ABRE:-08:00}     # só o valor inicial: depois os horários são mudados no painel (aba Horários)
+      FECHA: ${FECHA:-17:00}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}   # use true quando o site estiver em https
+      TZ: America/Sao_Paulo
     volumes:
-      - .:/var/www/html
+      # Para editar o código e ver na hora (sem rebuild), como no projeto original:
+      - ./public:/var/www/html
+      - ./src:/var/www/src
+      - ./scripts:/var/www/scripts
+      - ./tests:/var/www/tests
+      - ./sql:/var/www/sql:ro
+    depends_on:
+      banco:
+        condition: service_healthy
+    restart: unless-stopped
 
   banco:
     image: mysql:8.0
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
     environment:
       MYSQL_DATABASE: site_massoterapia
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_USER: app
+      MYSQL_PASSWORD: ${DB_SENHA:-trocar-esta-senha}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_SENHA:-root}
+      TZ: America/Sao_Paulo
     ports:
-      - "3307:3306"
+      - "127.0.0.1:3307:3306"   # para abrir no DBeaver/Workbench; só este computador enxerga
+    volumes:
+      - dados_mysql:/var/lib/mysql          # o banco fica guardado aqui, mesmo se o container for recriado
+      - ./sql:/docker-entrypoint-initdb.d:ro # cria as tabelas na primeira vez
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+volumes:
+  dados_mysql:

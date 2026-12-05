@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ilustração de gotas de água e ondas circulares em tons de verde">
+  <defs>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef0e6"/>
+      <stop offset="1" stop-color="#d3dac6"/>
+    </linearGradient>
+    <linearGradient id="gota" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7b8767"/>
+      <stop offset="1" stop-color="#4a5942"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#agua)"/>
+  <g fill="none" stroke="#4a5942" stroke-width="2.5">
+    <ellipse cx="400" cy="430" rx="70" ry="20" opacity=".7"/>
+    <ellipse cx="400" cy="430" rx="130" ry="38" opacity=".5"/>
+    <ellipse cx="400" cy="430" rx="200" ry="58" opacity=".33"/>
+    <ellipse cx="400" cy="430" rx="280" ry="82" opacity=".18"/>
+  </g>
+  <path d="M400 150 C400 150 340 235 340 285 C340 320 366 345 400 345 C434 345 460 320 460 285 C460 235 400 150 400 150 Z" fill="url(#gota)"/>
+  <path d="M372 280 C372 296 382 312 396 318" fill="none" stroke="#f9f8f3" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+  <path d="M215 195 C215 195 187 235 187 258 C187 274 199 285 215 285 C231 285 243 274 243 258 C243 235 215 195 215 195 Z" fill="#7b8767" opacity=".75"/>
+  <path d="M600 235 C600 235 578 268 578 286 C578 299 587 308 600 308 C613 308 622 299 622 286 C622 268 600 235 600 235 Z" fill="#a59973" opacity=".85"/>
+  <path d="M130 405 C150 375 185 368 205 378 C192 404 160 418 130 405 Z" fill="#4a5942" opacity=".5"/>
+  <path d="M660 410 C645 385 615 380 598 389 C608 410 635 420 660 410 Z" fill="#9c4615" opacity=".45"/>
+</svg>

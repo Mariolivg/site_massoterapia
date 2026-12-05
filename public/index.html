@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <title>Kemily Oliveira | Toque & Equilibrium</title>
+    <meta name="description" content="Massoterapia com atendimento personalizado: massagem relaxante, terapêutica e drenagem linfática. Agende sua sessão online.">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-custom-verde">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><span class="navbar-brand-name">Kemily Oliveira</span> <span class="navbar-brand-tag">| Toque & Equilibrium</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#servicos">Serviços</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+                    <li class="nav-item ms-lg-2" data-visitante>
+                        <a class="btn btn-outline-light me-2" href="telalogin.html">Entrar</a>
+                    </li>
+                    <li class="nav-item" data-visitante>
+                        <a class="btn btn-primary" href="cadastro.html">Cadastrar</a>
+                    </li>
+                    <li class="nav-item ms-lg-2 d-none" data-logada>
+                        <a class="btn btn-primary me-2" id="nav-minha-area" href="perfil.html">Meu perfil</a>
+                    </li>
+                    <li class="nav-item d-none" data-logada>
+                        <button class="btn btn-outline-light" id="nav-sair" type="button">Sair</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="bg-bege-suave section-py text-center">
+        <div class="container py-4 fade-in-up">
+            <h1 class="display-5">Sua pausa necessária para renovar o corpo e a mente.</h1>
+            <p class="lead tagline col-md-8 mx-auto my-3">
+                Agende sua sessão de massoterapia de forma rápida, simples e no seu tempo.
+            </p>
+            <a href="agendar.html" class="btn btn-primary btn-lg mt-3">Agendar minha sessão</a>
+        </div>
+        <div class="divisor-fino mt-5"></div>
+    </header>
+
+    <section id="servicos" class="section-py">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h2>Nossos serviços</h2>
+            </div>
+
+            <div class="servicos-grid" id="servicos-grid">
+
+                <div class="servico-card fade-in-up" data-servico="Massagem relaxante">
+                    <div class="servico-imagem-wrapper">
+                        <span class="servico-numero">01</span>
+                        <img src="images/massagem-relaxante.svg" alt="Massagem relaxante">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h5 class="servico-titulo">Massagem relaxante</h5>
+                        <p class="servico-texto">Técnica suave para alívio do estresse, tensões musculares e relaxamento profundo.</p>
+                        <p class="servico-preco">Duração: 50 min &middot; R$ 120,00</p>
+                        <a href="agendar.html" class="btn btn-outline-verde">Agendar</a>
+                    </div>
+                </div>
+
+                <div class="servico-card fade-in-up" data-servico="Massagem terapêutica">
+                    <div class="servico-imagem-wrapper">
+                        <span class="servico-numero">02</span>
+                        <img src="images/massagem-terapeutica.svg" alt="Massagem terapêutica">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h5 class="servico-titulo">Massagem terapêutica</h5>
+                        <p class="servico-texto">Focada no alívio de dores crônicas, nós de tensão e reabilitação muscular.</p>
+                        <p class="servico-preco">Duração: 60 min &middot; R$ 150,00</p>
+                        <a href="agendar.html" class="btn btn-outline-verde">Agendar</a>
+                    </div>
+                </div>
+
+                <div class="servico-card fade-in-up" data-servico="Drenagem linfática">
+                    <div class="servico-imagem-wrapper">
+                        <span class="servico-numero">03</span>
+                        <img src="images/drenagem-linfatica.svg" alt="Drenagem linfática">
+                    </div>
+                    <div class="servico-conteudo">
+                        <h5 class="servico-titulo">Drenagem linfática</h5>
+                        <p class="servico-texto">Estimula o sistema linfático, reduzindo a retenção de líquidos e o inchaço.</p>
+                        <p class="servico-preco">Duração: 50 min &middot; R$ 130,00</p>
+                        <a href="agendar.html" class="btn btn-outline-verde">Agendar</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor-fino"></div>
+
+    <section id="sobre" class="sobre-section section-py">
+        <div class="container">
+            <div class="sobre-box fade-in-up">
+                <div class="row align-items-center g-5">
+
+                    <!-- Foto da Kemily -->
+                    <div class="col-md-5 text-center">
+                        <div class="foto-wrapper">
+                            <div class="foto-blob" aria-hidden="true"></div>
+                            <div class="foto-moldura">
+                                <img
+                                    id="sobre-foto"
+                                    src="images/kemily.jpg"
+                                    alt="Kemily Oliveira, massoterapeuta"
+                                    class="foto-kemily"
+                                >
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-7">
+                        <span class="sobre-subtitulo">Conheça a profissional</span>
+
+                        <h2 class="sobre-titulo">Sobre Kemily Oliveira</h2>
+
+                        <div id="sobre-texto">
+                        <p>
+                            Especialista em massoterapia e bem-estar, com foco em
+                            proporcionar atendimento personalizado para alívio de
+                            dores e renovação do equilíbrio físico e mental.
+                        </p>
+
+                        <p>
+                            Cada atendimento é pensado para respeitar as necessidades
+                            de cada pessoa, proporcionando um momento de cuidado,
+                            relaxamento e conexão com o próprio corpo.
+                        </p>
+
+                        <p>
+                            Nosso espaço oferece um ambiente calmo e acolhedor,
+                            preparado para que você tenha uma experiência de
+                            cuidado e bem-estar.
+                        </p>
+                        </div>
+
+                        <div id="sobre-cursos" class="d-none">
+                            <h3 class="sobre-cursos-titulo">Formação e cursos</h3>
+                            <ul class="lista-cursos" id="lista-cursos"></ul>
+                        </div>
+
+                        <a href="agendar.html" class="btn btn-outline-verde mt-2">
+                            Agendar uma sessão
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divisor-fino"></div>
+
+    <section id="contato" class="section-py bg-bege-suave">
+        <div class="container">
+            <div class="text-center mb-5 fade-in-up">
+                <h2>Contato</h2>
+            </div>
+
+            <div class="contato-grid fade-in-up">
+
+                <div class="contato-info">
+                    <div class="contato-item">
+                        <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                        <span data-endereco>Casa Plena Rosalina Aguiar - R. João Nicomedes Lentz, 603 - Garopaba-SC</span>
+                    </div>
+                    <div class="contato-item">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                        <a href="https://wa.me/5551900000000" data-whatsapp data-whatsapp-numero>(51) 9 0000-0000</a>
+                    </div>
+                    <div class="contato-item">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                        <a href="mailto:contato@kemilyoliveira.com.br">contato@kemilyoliveira.com.br</a>
+                    </div>
+                </div>
+
+                <a href="https://instagram.com/kemilyosmassoterapia" target="_blank" rel="noopener" class="contato-instagram">
+                    <i class="bi bi-instagram"></i>
+                    <span class="contato-instagram-label">Siga no Instagram</span>
+                    <span class="contato-instagram-handle">@kemilyosmassoterapia</span>
+                </a>
+
+            </div>
+
+            <div class="contato-mapa fade-in-up">
+                <iframe
+                    id="mapa"
+                    title="Mapa com a localização do atendimento"
+                    src="https://www.google.com/maps?q=Casa%20Plena%20Rosalina%20Aguiar%20-%20R.%20Jo%C3%A3o%20Nicomedes%20Lentz%2C%20603%20-%20Garopaba-SC&output=embed"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <div class="contato-mapa-links">
+                    <a class="btn btn-outline-verde btn-sm" data-mapa-google href="https://www.google.com/maps/search/?api=1&query=Casa%20Plena%20Rosalina%20Aguiar%20-%20R.%20Jo%C3%A3o%20Nicomedes%20Lentz%2C%20603%20-%20Garopaba-SC" target="_blank" rel="noopener"><i class="bi bi-geo-alt" aria-hidden="true"></i> Como chegar (Google Maps)</a>
+                    <a class="btn btn-outline-verde btn-sm" data-mapa-waze href="https://waze.com/ul?q=Casa%20Plena%20Rosalina%20Aguiar%20-%20R.%20Jo%C3%A3o%20Nicomedes%20Lentz%2C%20603%20-%20Garopaba-SC&navigate=yes" target="_blank" rel="noopener"><i class="bi bi-sign-turn-right" aria-hidden="true"></i> Abrir no Waze</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-custom-verde text-white text-center py-3">
+        <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <p class="m-0">&copy; 2026 Kemily Oliveira | Toque & Equilibrium. Todos os direitos reservados.</p>
+            <a href="https://instagram.com/kemilyosmassoterapia" target="_blank" rel="noopener" class="footer-instagram">
+                <i class="bi bi-instagram" aria-hidden="true"></i> @kemilyosmassoterapia
+            </a>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5551900000000?text=Ol%C3%A1%2C%20Kemily!%20Vim%20pelo%20site%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida."
+       data-whatsapp data-mensagem="Olá, Kemily! Vim pelo site e gostaria de tirar uma dúvida."
+       class="whatsapp-flutuante" target="_blank" rel="noopener"
+       aria-label="Falar com a Kemily no WhatsApp">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i>
+    </a>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/banner.js"></script>
+    <script src="js/home.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var items = document.querySelectorAll('.fade-in-up');
+            var observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.15 });
+            items.forEach(function (item) { observer.observe(item); });
+        });
+    </script>
+</body>
+</html>
